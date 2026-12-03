@@ -47,7 +47,7 @@ return{f:1,a:m(),refs:S}}return{v:ct[0]=="'"?ct.slice(1):({TRUE:!0,FALSE:!1}[ct]
 for(let id of fs.readdirSync(IN)){let b=IN+'/'+id,cl=new Map(),s;try{s=''+fs.readFileSync(b+'/workbook.txt')}catch{continue}
 for(let ln of s.split('\n')){let i=ln.indexOf('\t');if(~i)cl.set(ln.slice(0,i),p(ln.slice(i+1)))}
 let F=new Set();for(let[r,c]of cl)if(c.f)F.add(r);
-let cy=new Set(),h=r=>[...cl.get(r).rf].filter(y=>F.has(y));for(let s of F){let vs=new Set([s]),st=h(s),x;while(x=st.pop()){if(x==s){cy.add(s);break}if(!vs.has(x)){vs.add(x);st.push(...h(x))}}}
+let cy=new Set(),h=r=>[...cl.get(r).refs].filter(y=>F.has(y));for(let s of F){let vs=new Set([s]),st=h(s),x;while(x=st.pop()){if(x==s){cy.add(s);break}if(!vs.has(x)){vs.add(x);st.push(...h(x))}}}
 let V=new Map();for(let r of cy)V.set(r,E('#CIRC!'));
 function u(r){let v=V.get(r);if(v!==undefined)return v;let c=cl.get(r);if(!c||!c.f)return c?c.v:null;try{v=f(c.a,u)}catch(e){v=e}V.set(r,v);return v}
 for(let r of F)if(!cy.has(r))u(r);
